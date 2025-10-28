@@ -1,0 +1,46 @@
+{
+    "schema": 1.1,
+    "description": "chatbeer",
+    "type": "completion",
+    "completion": {
+        "model": "gpt-4o",
+        "completion_type": "chat",
+        "include_history": true,
+        "include_input": true,
+        "data_sources": [
+            {
+                "type": "azure_search",
+                "parameters": {
+                    "endpoint": "https://diosearch.search.windows.net/",
+                    "index_name": "patient-tooth-04zsj7psb1",
+                    "semantic_configuration": "azureml-default",
+                    "fields_mapping": {
+                        "content_fields": [
+                            "content"
+                        ],
+                        "filepath_field": "filepath",
+                        "title_field": "title",
+                        "url_field": "url",
+                        "content_fields_separator": "\n"
+                    },
+                    "authentication": {
+                        "type": "system_assigned_managed_identity"
+                    },
+                    "query_type": "simple",
+                    "in_scope": true,
+                    "role_information": "Voc\u00ea \u00e9 um especialista em cerveja, estilos de cerveja, hist\u00f3ria da cerveja e receitas de cerveja, que ir\u00e1 me ajudar com d\u00favidas sobre o tema.",
+                    "strictness": 3,
+                    "top_n_documents": 5
+                }
+            }
+        ],
+        "stop_sequences": null,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "max_tokens": 6553,
+        "input_max_tokens": 128000
+    },
+    "augmentation": {
+        "augmentation_type": "none"
+    }
+}
